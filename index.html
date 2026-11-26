@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111934">
+  <meta name="description" content="Personal cloud Microsoft Edge neural voice-over studio with parallel processing and MP3 download.">
+  <title>Edge Voice Turbo · Online Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="logo"><span class="logomark">◉</span><div><strong>EDGE VOICE</strong><small>TURBO ONLINE STUDIO</small></div></div>
+      <div class="nav selected">✦ &nbsp; Voice Studio</div>
+      <div class="sidebar-bottom">
+        <div class="server-status" id="serverStatus">● Checking server...</div>
+        <p>Microsoft Edge neural speech<br>Hosted in your cloud account</p>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="masthead">
+        <div><span class="eyebrow">NARRATION WORKSPACE / V4</span><h1>Turn scripts into <em>voice.</em></h1><p>Generate long-form narration with natural Edge voices and parallel cloud processing.</p></div>
+        <div class="top-tag">☁ &nbsp; CLOUD MODE</div>
+      </header>
+      <div class="notice"><span class="notice-icon">⚡</span><div><strong>20-minute script → 1-minute target</strong><p>Turbo processing helps reduce waiting, but the time is <b>not guaranteed</b>. Hosting wake-up delays, network conditions and Microsoft restrictions still apply.</p></div></div>
+      <div class="workspace">
+        <section class="panel editor-panel">
+          <div class="panel-title"><div><span class="mini-icon">▤</span><h2>Script editor</h2></div><span class="meta" id="scriptStats">0 characters · 0 words</span></div>
+          <textarea id="script" maxlength="65000" placeholder="Paste your YouTube finance script here...\n\nYour words will become a natural Edge voiceover."></textarea>
+          <div class="editor-bottom"><div><label class="secondary-btn upload-btn">↑ Upload .txt<input type="file" id="uploadFile" accept=".txt,text/plain" hidden></label><button class="link-btn" id="sample">Try sample</button></div><span id="timeEstimate">Estimated narration: —</span></div>
+        </section>
+        <section class="panel settings-panel">
+          <div class="panel-title"><div><span class="mini-icon">◈</span><h2>Voice settings</h2></div><span class="pill">EDGE NEURAL</span></div>
+          <label class="field-label" for="voice">NARRATOR VOICE</label>
+          <select id="voice"><option value="en-US-AndrewNeural">Andrew · US Male</option><option value="en-US-BrianNeural">Brian · US Male</option><option value="en-US-GuyNeural">Guy · US Male</option><option value="en-US-JennyNeural">Jenny · US Female</option></select>
+          <div class="range-row"><label class="field-label" for="speed">Speaking speed</label><strong id="speedValue">1.00×</strong></div>
+          <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1"><div class="range-scale"><span>Calm</span><span>Natural</span><span>Faster</span></div>
+          <div class="range-row pitch-row"><label class="field-label" for="pitch">Pitch</label><strong id="pitchValue">0 Hz</strong></div>
+          <input type="range" id="pitch" min="-30" max="30" step="5" value="0">
+          <div class="divider"></div>
+          <label class="field-label" for="parallel">CLOUD GENERATION MODE</label>
+          <select id="parallel"><option value="1">Stable · 1 request</option><option value="2">Balanced · 2 parallel</option><option value="3" selected>Fast · 3 parallel</option><option value="4">Turbo · 4 parallel</option></select>
+          <div class="help-note">Higher parallel settings may be faster, but can trigger Microsoft rate limiting. If you see 429 or 403, reduce parallel requests or retry later.</div>
+          <details class="access" id="accessPanel"><summary>🔒 Private cloud access key</summary><label for="accessKey">The TTS_ACCESS_KEY you set in Render</label><input id="accessKey" type="password" placeholder="Paste your Render access key" autocomplete="off"><button class="secondary-btn" id="saveKey">Connect</button><small>Saved in this browser tab only. Never paste your access key into public GitHub files.</small></details>
+        </section>
+      </div>
+      <section class="panel action-panel">
+        <div class="buttons"><button id="generate" class="primary-btn">✦ &nbsp; Generate full MP3 &nbsp; →</button><button id="preview" class="secondary-btn">▷ &nbsp; Preview first 360 characters</button></div>
+        <div class="error" id="error" hidden role="alert"></div>
+        <div id="progress" class="progress-area" hidden>
+          <div class="progress-head"><span id="message">Preparing...</span><strong id="progressPercent">0%</strong></div>
+          <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+          <small id="elapsed">Elapsed: 0s</small>
+        </div>
+        <div id="result" class="result-area" hidden><div class="result-title"><span>✓ Narration ready</span><small id="resultMeta"></small></div><audio controls id="player"></audio><button class="download-btn" id="download">↓ &nbsp; Download MP3</button></div>
+      </section>
+      <footer>Not affiliated with Microsoft. Edge Read Aloud access is unofficial; availability, throttling and commercial-use permissions are not guaranteed. Files on free hosting are temporary.</footer>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
